@@ -16,6 +16,7 @@ export default function Navbar({ zIndex = 50 }: { zIndex?: number }) {
     { name: "Projects", href: "/projects" },
     { name: "Gallery", href: "/gallery" },
     { name: "Blog", href: "/blog" },
+    { name: "Space", href: "/space" },
     { name: "FAQs", href: "/faqs" },
     { name: "Services", href: "/#services" },
     { name: "Contact", href: "/contact" },
@@ -32,8 +33,8 @@ export default function Navbar({ zIndex = 50 }: { zIndex?: number }) {
         </Link>
         
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8">
-          <nav className="flex items-center gap-8 text-[16px] font-medium tracking-wide">
+        <div className="hidden lg:flex items-center gap-5 xl:gap-8">
+          <nav className="flex items-center gap-4 xl:gap-7 text-[16px] font-medium tracking-wide">
             {links.map((link) => (
               <Link 
                 key={link.name} 
@@ -78,7 +79,7 @@ export default function Navbar({ zIndex = 50 }: { zIndex?: number }) {
 
         {/* Mobile Hamburger Button */}
         <button 
-          className="md:hidden flex flex-col justify-center items-center w-8 h-8 z-50 gap-1.5 group"
+          className="lg:hidden flex flex-col justify-center items-center w-8 h-8 z-50 gap-1.5 group"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >
@@ -90,14 +91,14 @@ export default function Navbar({ zIndex = 50 }: { zIndex?: number }) {
 
       {/* Mobile Sidebar Overlay */}
       <div 
-        className={`fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 md:hidden ${menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+        className={`fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
         style={{ zIndex: 9998 }}
         onClick={() => setMenuOpen(false)}
       />
 
       {/* Mobile Sidebar Panel */}
       <div 
-        className={`fixed top-0 right-0 h-full w-[280px] bg-black/80 backdrop-blur-md border-l border-white/10 transform transition-transform duration-300 ease-out md:hidden flex flex-col px-8 py-24 gap-8 ${menuOpen ? 'translate-x-0' : 'translate-x-full'}`}
+        className={`fixed top-0 right-0 h-full w-[280px] bg-black/80 backdrop-blur-md border-l border-white/10 transform transition-transform duration-300 ease-out lg:hidden flex flex-col overflow-y-auto px-8 py-24 gap-8 ${menuOpen ? 'translate-x-0' : 'translate-x-full'}`}
         style={{ zIndex: 9999 }}
       >
         <nav className="flex flex-col gap-6 text-xl font-medium tracking-wide">
