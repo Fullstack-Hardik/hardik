@@ -17,6 +17,7 @@ export default function Navbar({ zIndex = 50 }: { zIndex?: number }) {
     { name: "Gallery", href: "/gallery" },
     { name: "Blog", href: "/blog" },
     { name: "Space", href: "/space" },
+    { name: "Playground", href: "/playground" },
     { name: "FAQs", href: "/faqs" },
     { name: "Services", href: "/#services" },
     { name: "Contact", href: "/contact" },
@@ -33,8 +34,8 @@ export default function Navbar({ zIndex = 50 }: { zIndex?: number }) {
         </Link>
         
         {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center gap-5 xl:gap-8">
-          <nav className="flex items-center gap-4 xl:gap-7 text-[16px] font-medium tracking-wide">
+        <div className="hidden lg:flex items-center gap-3 xl:gap-6">
+          <nav className="flex items-center gap-3 xl:gap-6 text-[15px] xl:text-[16px] font-medium tracking-wide">
             {links.map((link) => (
               <Link 
                 key={link.name} 
@@ -82,6 +83,8 @@ export default function Navbar({ zIndex = 50 }: { zIndex?: number }) {
           className="lg:hidden flex flex-col justify-center items-center w-8 h-8 z-50 gap-1.5 group"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          aria-controls="portfolio-mobile-menu"
         >
           <span className={`block w-6 h-0.5 bg-white transition-transform duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
           <span className={`block w-6 h-0.5 bg-white transition-opacity duration-300 ${menuOpen ? 'opacity-0' : ''}`}></span>
@@ -99,6 +102,8 @@ export default function Navbar({ zIndex = 50 }: { zIndex?: number }) {
       {/* Mobile Sidebar Panel */}
       <div 
         className={`fixed top-0 right-0 h-full w-[280px] bg-black/80 backdrop-blur-md border-l border-white/10 transform transition-transform duration-300 ease-out lg:hidden flex flex-col overflow-y-auto px-8 py-24 gap-8 ${menuOpen ? 'translate-x-0' : 'translate-x-full'}`}
+        id="portfolio-mobile-menu"
+        inert={!menuOpen}
         style={{ zIndex: 9999 }}
       >
         <nav className="flex flex-col gap-6 text-xl font-medium tracking-wide">

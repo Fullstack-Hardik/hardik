@@ -6,7 +6,7 @@ import { FaGithub, FaLinkedin, FaInstagram, FaWhatsapp, FaGlobe } from "react-ic
 
 export function Footer() {
   return (
-    <footer className="w-full bg-[#050505] pt-24 pb-28 border-t border-white/5 relative overflow-hidden">
+    <footer className="w-full bg-[#050505] pt-24 pb-12 border-t border-white/5 relative overflow-hidden">
       
       {/* Background crowd animation */}
       <div className="absolute bottom-0 left-0 w-full h-full z-0 opacity-20 pointer-events-none">
@@ -41,6 +41,7 @@ export function Footer() {
               <a href="/gallery" className="hover:text-white transition-colors">Gallery</a>
               <a href="/blog" className="hover:text-white transition-colors">Blog</a>
               <a href="/space" className="hover:text-white transition-colors">Space</a>
+              <a href="/playground" className="hover:text-white transition-colors">Playground</a>
               <a href="/faqs" className="hover:text-white transition-colors">FAQs</a>
               <a href="/contact" className="hover:text-white transition-colors">Contact</a>
             </div>
