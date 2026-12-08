@@ -19,7 +19,7 @@ export default function AboutPage() {
       <Navbar zIndex={50} />
 
       {/* Mountain Scene Hero */}
-      <section className="relative w-full h-[80vh] overflow-hidden flex items-center justify-center">
+      <section className="relative w-full h-[80vh] overflow-hidden flex items-center justify-center bg-[radial-gradient(ellipse_at_50%_65%,#4e2a1c,#151321_45%,#000_75%)]">
         <Suspense fallback={<div className="w-full h-full bg-black" />}>
           <GenerativeMountainScene />
         </Suspense>

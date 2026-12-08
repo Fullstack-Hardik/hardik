@@ -9,7 +9,7 @@ Author: "Hardik Yadav"
 Featured Image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop"
 ---
 
-An NVIDIA AI accelerator starts as a design, becomes patterned silicon, and only becomes useful after it is connected to memory, power, cooling and software. **NVIDIA designs the GPU and platform; manufacturing partners fabricate, package and assemble the hardware.** A single GPU, the package around it, and an entire AI rack are three different things.
+**Quick answer:** NVIDIA designs the GPU. Manufacturing partners make the silicon, package it with memory, then assemble and test the hardware. Think of it as three levels: the GPU die does the computing, the package connects it to memory, and the complete system adds power, cooling and networking.
 
 ## 1. Design: decide what the GPU has to do
 

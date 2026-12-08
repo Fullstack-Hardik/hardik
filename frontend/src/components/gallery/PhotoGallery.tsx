@@ -45,30 +45,35 @@ export default function PhotoGallery() {
 
   return (
     <>
-      <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4" aria-label="Gallery photos">
+      <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12 lg:gap-5" aria-label="Gallery photos">
         {photos.map(({ id, title, alt }, index) => {
           const wide = index < 2;
           return (
-            <li key={id} className={wide ? "col-span-2" : ""}>
+            <li key={id} className={index === 0 ? "col-span-2 lg:col-span-7" : index === 1 ? "col-span-2 lg:col-span-5" : "col-span-1 lg:col-span-3"}>
               <button
                 type="button"
                 aria-label={`View photo: ${title}`}
                 aria-haspopup="dialog"
                 onClick={(event) => open(index, event.currentTarget)}
-                className="group block w-full overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 text-left hover:border-orange-400/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400"
+                className="group block w-full overflow-hidden rounded-xl border border-white/10 bg-[#111012] text-left hover:border-orange-400/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400"
               >
-                <span className={`relative block overflow-hidden ${wide ? "aspect-[4/3]" : "aspect-[3/4]"}`}>
+                <span className={`relative isolate block overflow-hidden ${wide ? "aspect-[4/3] lg:aspect-auto lg:h-[clamp(18rem,31vw,25rem)]" : "aspect-[3/4]"}`}>
                   <Image
                     src={photoUrl(id)}
                     alt={alt}
                     fill
-                    sizes={wide ? "(min-width: 1280px) 580px, (min-width: 1024px) 46vw, 94vw" : "(min-width: 1280px) 280px, (min-width: 1024px) 23vw, 46vw"}
+                    sizes={wide ? "(min-width: 1280px) 690px, (min-width: 1024px) 55vw, 94vw" : "(min-width: 1280px) 280px, (min-width: 1024px) 23vw, 46vw"}
                     loading={index === 0 ? "eager" : "lazy"}
-                    className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035]"
+                    className="object-cover object-[50%_42%] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035]"
                   />
-                </span>
-                <span className="flex items-center justify-between gap-2 px-3 py-3 text-sm font-medium text-zinc-200 sm:px-4">
-                  {title}<Maximize2 className="size-4 shrink-0 text-zinc-400 group-hover:text-orange-300" aria-hidden="true" />
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/90 to-transparent" />
+                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 text-white sm:p-4">
+                    <span>
+                      <span aria-hidden="true" className="mb-1 block text-[.65rem] tracking-[.24em] text-orange-200">{String(index + 1).padStart(2, "0")}</span>
+                      <span className={wide ? "text-xl font-semibold sm:text-2xl" : "text-sm font-medium"}>{title}</span>
+                    </span>
+                    <span className="rounded-full border border-white/25 bg-black/30 p-2 group-hover:bg-black/70" aria-hidden="true"><Maximize2 className="size-3.5" /></span>
+                  </span>
                 </span>
               </button>
             </li>

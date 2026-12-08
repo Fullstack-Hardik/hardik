@@ -9,7 +9,7 @@ Author: "Hardik Yadav"
 Featured Image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop"
 ---
 
-Reverse engineering means starting with **what a system does** and working backwards to a model of **how it might work**. If you inherit a website without documentation, this is how you turn a mystery into something you can maintain. The aim is not to copy a competitor’s code. It is to explain behaviour with evidence.
+**Quick answer:** Reverse engineering means looking at what an app does and working backward to understand how it works. Suppose you inherit your team’s product page with no documentation. Start with one action, such as choosing a category, then follow what changes on the page and in the Network panel.
 
 Use an app that you own, a project you have permission to inspect, or an intentionally open exercise. This walkthrough uses a toy product page and dummy data only.
 
@@ -17,10 +17,10 @@ Use an app that you own, a project you have permission to inspect, or an intenti
 
 Open your demo shop and write a question: “What changes when I choose the Books category?” Then record the initial URL, visible products, and loading state. Change only the category and repeat. If you change the category and search term together, you cannot tell which input caused the result.
 
-- **URL becomes `/products?category=books**: The selected category is shareable Where the filter is executed
-- **A new response contains only books**: A server returned a filtered result for this request Which database or query it used
-- **The UI changes with no new request**: The data may already be available in the browser Whether it came from a cache, server render, or previous request
-- **Reloading keeps the category**: The URL or another persisted value is driving the state Which React component owns it
+- **URL becomes `/products?category=books`:** The category can be shared in a link. That does not tell you where the filtering happens.
+- **The response contains only books:** The server returned filtered data. You still do not know which database or query it used.
+- **The UI changes with no new request:** The data may already be in the browser, in a cache, or in the initial HTML.
+- **Reloading keeps the category:** The URL or another saved value may be restoring the filter. That does not identify the React component that owns it.
 
 Use three labels in your notes: **Observed**, **Inferred**, and **Unknown**. That distinction is more valuable than drawing a complicated diagram.
 

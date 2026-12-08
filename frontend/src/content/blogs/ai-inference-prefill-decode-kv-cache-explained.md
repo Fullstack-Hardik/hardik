@@ -9,7 +9,7 @@ Author: "Hardik Yadav"
 Featured Image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop"
 ---
 
-Two AI assistants can use the same model and still feel very different. One starts replying immediately but types slowly. The other takes longer to start but streams fast. Understanding **prefill**, **decode**, and the **KV cache** gives you a way to describe and measure the difference.
+**Quick answer:** Prefill is when the model processes your prompt. Decode is when it produces the answer one token at a time. The KV cache stores attention data so the model can reuse work from earlier tokens. That is why the wait before the first word and the speed of the rest of the reply are two different measurements.
 
 ## From text to tokens to output
 
@@ -33,10 +33,10 @@ The trade-off is memory. Longer prompts and more simultaneous requests can enlar
 
 ## Measure what the user feels
 
-- **Time to first token**: How long before output begins? Measuring only generation and ignoring the queue
-- **Time per output token**: How quickly does the answer stream once started? Treating one short response as representative
-- **End-to-end latency**: How long until the whole answer is available? Comparing responses of very different lengths
-- **Throughput**: How much work can the service handle per second? Assuming greater aggregate throughput improves every request
+- **Time to first token:** How long you wait for the reply to start. In end-to-end measurements, that can include queue time.
+- **Time per output token:** How quickly the reply streams once it starts. Measure more than one short reply.
+- **End-to-end latency:** How long the entire reply takes. Compare outputs of similar lengths.
+- **Throughput:** How much work the service handles per second. Higher throughput does not always make an individual request faster.
 
 For a web app, the time until the first visible text also includes application work, network latency and streaming behaviour. A fast model server does not help if your server or reverse proxy buffers the entire response before returning it.
 

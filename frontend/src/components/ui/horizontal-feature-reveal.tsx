@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import styles from "./horizontal-feature-reveal.module.css";
 
 const services = [
@@ -29,16 +28,12 @@ export function HorizontalFeatureReveal() {
                   <p className="max-w-xl text-base leading-relaxed text-zinc-300 lg:text-xl">{service.text}</p>
                 </div>
                 <div className={styles.image}>
-                  <Image src={`/services/${service.image}.webp`} alt={service.alt} fill sizes="(min-width: 1024px) 400px, (min-width: 768px) 400px, 88vw" className="object-cover" />
+                  <Image src={`/illustrations/${service.image}.svg`} alt={service.alt} fill unoptimized loading="eager" className="object-contain" />
                 </div>
               </div>
             </li>
           ))}
         </ul>
-      </div>
-      <div className="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-3 px-6 py-6 text-sm text-orange-300 lg:px-16">
-        <Link className="underline underline-offset-4" href="/projects">See website projects</Link>
-        <Link className="underline underline-offset-4" href="/faqs#website-development">Website development FAQs</Link>
       </div>
     </section>
   );

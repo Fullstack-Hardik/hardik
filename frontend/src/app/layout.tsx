@@ -5,6 +5,7 @@ import './globals.css';
 
 import ClickSpark from '@/components/ui/ClickSpark';
 import SmoothScroll from '@/components/ui/SmoothScroll';
+import { Dock } from '@/components/ui/Dock';
 
 import { BIO, jsonLd, pageMetadata, PERSON_NAME, person, SITE_URL } from "@/lib/site";
 
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </ClickSpark>
         </SmoothScroll>
+        <Dock />
       </body>
     </html>
   );

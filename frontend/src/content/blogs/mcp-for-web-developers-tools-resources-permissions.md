@@ -9,7 +9,7 @@ Author: "Hardik Yadav"
 Featured Image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop"
 ---
 
-A normal API gives an application an endpoint to call. **Model Context Protocol (MCP)** gives an AI application a standard way to connect to compatible tools and data sources. It does not replace your REST API, your database, or your authorization rules. Often an MCP server simply wraps an API you already operate.
+**Quick answer:** Model Context Protocol (MCP) gives an AI app a standard way to discover and use tools and data. Suppose your portfolio already has an articles API. An MCP server can expose a search tool for the AI while your existing API still handles the request and enforces permissions.
 
 ## Host, client, server: who talks to whom?
 
@@ -29,9 +29,9 @@ Local integrations can use standard input and output. Remote integrations can us
 
 ## Tools, resources, and prompts
 
-- **Tool**: Carry out an operation Search published articles by topic
-- **Resource**: Provide content or context Read a published article by its identifier
-- **Prompt**: Provide a reusable interaction template Ask for an editorial review using a checklist
+- **Tool:** Performs an operation, such as searching published articles by topic.
+- **Resource:** Supplies context, such as the text of a published article.
+- **Prompt:** Provides a reusable template, such as a checklist for editorial review.
 
 Not everything should be a tool. If you only want the host to obtain a known public article, a resource can describe that data cleanly. If you want it to perform a search with a parameter, a named tool with an input schema is a good fit.
 

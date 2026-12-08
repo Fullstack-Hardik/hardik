@@ -21,7 +21,12 @@ export function GenerativeMountainScene() {
     camera.position.set(0, 1.5, 3);
     camera.rotation.x = -0.3;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      return;
+    }
     renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     currentMount.appendChild(renderer.domElement);
@@ -190,7 +195,8 @@ export function GenerativeMountainScene() {
       if (frameId) cancelAnimationFrame(frameId);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);
-      if (currentMount) currentMount.removeChild(renderer.domElement);
+      renderer.domElement.remove();
+      renderer.dispose();
       geometry.dispose();
       material.dispose();
     };

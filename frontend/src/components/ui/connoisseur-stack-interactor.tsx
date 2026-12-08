@@ -15,25 +15,25 @@ const defaultItems: MenuItem[] = [
     num: "01",
     name: "Pixel-Perfect UI/UX",
     clipId: "clip-original",
-    image: "/pixel_perfect_ui.png"
+    image: "/illustrations/about-ui.svg"
   },
   {
     num: "02",
     name: "Full-Stack Architecture",
     clipId: "clip-hexagons",
-    image: "/fullstack_arch.png"
+    image: "/illustrations/about-architecture.svg"
   },
   {
     num: "03",
     name: "Performance Optimized",
     clipId: "clip-pixels",
-    image: "/performance_opt.png"
+    image: "/illustrations/about-performance.svg"
   },
   {
     num: "04",
     name: "Global Deployment",
     clipId: "clip-waves",
-    image: "/global_deployment.png"
+    image: "/illustrations/about-deployment.svg"
   }
 ];
 
@@ -73,9 +73,11 @@ export const ConnoisseurStackInteractor = ({
     if (imageRef.current) imageRef.current.setAttribute("href", item.image);
     if (mainGroupRef.current) mainGroupRef.current.setAttribute("clip-path", `url(#${item.clipId})`);
     
-    gsap.set(selector, { scale: 0, transformOrigin: "50% 50%" });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    gsap.set(selector, { scale: reduced ? 1 : 0, transformOrigin: "50% 50%" });
+    if (reduced) return;
 
-    const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.5 });
+    const tl = gsap.timeline();
 
     // 1. IN (Very Fast)
     tl.to(selector, {
@@ -84,23 +86,6 @@ export const ConnoisseurStackInteractor = ({
       stagger: { amount: 0.1, from: "random" },
       ease: "power3.out",
     })
-    // 2. IDLE (Sine Breath)
-    .to(selector, {
-      scale: 1.02,
-      duration: 1,
-      yoyo: true,
-      repeat: 1,
-      ease: "sine.inOut",
-      stagger: { amount: 0.05, from: "center" }
-    })
-    // 3. OUT (Very Fast)
-    .to(selector, {
-      scale: 0,
-      duration: 0.15,
-      stagger: { amount: 0.1, from: "edges" },
-      ease: "power3.in",
-    });
-
     masterTl.current = tl;
   };
 
@@ -123,14 +108,14 @@ export const ConnoisseurStackInteractor = ({
       {/* LEFT SIDE: HIGH CONTRAST MENU */}
       <div className="z-20 w-full md:w-1/2">
         <nav>
-          <ul className="flex flex-col gap-14">
+          <ul className="flex flex-col gap-4 md:gap-10">
             {items.map((item, index) => (
               <li
                 key={item.num}
                 onMouseEnter={() => handleItemHover(index)}
                 className="group cursor-pointer"
               >
-                <div className="flex items-start gap-6">
+                <button type="button" aria-pressed={activeIndex === index} onFocus={() => handleItemHover(index)} onClick={() => handleItemHover(index)} className="flex w-full items-start gap-4 text-left focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-orange-400 md:gap-6">
                   {/* Numbers */}
                   <span className={cn(
                     "text-3xl font-bold transition-all duration-500 mt-2",
@@ -142,16 +127,15 @@ export const ConnoisseurStackInteractor = ({
                   </span>
                   
                   {/* Main Text */}
-                  <h2 className={cn(
-                    "text-5xl md:text-6xl font-black uppercase tracking-tighter leading-[0.85] transition-all duration-700",
+                  <span className={cn(
+                    "text-3xl md:text-5xl font-black uppercase tracking-tighter leading-[0.85] transition-all duration-700",
                     activeIndex === index 
                       ? "text-white opacity-100 translate-x-4 drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]" 
                       : "opacity-40 translate-x-0 text-white/50 hover:text-white/70"
                   )}>
-                    {item.name.split(' ')[0]}<br />
-                    {item.name.split(' ')[1] || ''}
-                  </h2>
-                </div>
+                    {item.name}
+                  </span>
+                </button>
               </li>
             ))}
           </ul>
@@ -159,10 +143,10 @@ export const ConnoisseurStackInteractor = ({
       </div>
 
       {/* RIGHT SIDE: SQUARE GRID (Sharp Squares) */}
-      <div className="relative w-full md:w-1/2 flex justify-center items-center mt-16 md:mt-0">
+      <div className="relative w-full md:w-1/2 flex justify-center items-center mt-6 md:mt-0">
         <div className="absolute w-[120%] h-[120%] bg-[#ff5800]/5 blur-[120px] rounded-full transition-opacity duration-1000" />
         
-        <svg viewBox="0 0 500 500" className="w-[100%] max-w-[500px] h-auto z-10 drop-shadow-[0_0_60px_rgba(0,0,0,0.8)]">
+        <svg viewBox="0 0 500 500" className="w-[100%] max-w-[min(44svh,500px)] md:max-w-[500px] h-auto z-10 drop-shadow-[0_0_60px_rgba(0,0,0,0.8)]">
           <defs>
             <clipPath id="clip-original">
               <path className="path" d="M480.6,235H19.4c-6,0-10.8-4.9-10.8-10.8v-9.5c0-6,4.9-10.8,10.8-10.8h461.1c6,0,10.8,4.9,10.8,10.8v9.5C491.4,230.2,486.6,235,480.6,235z" />
