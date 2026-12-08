@@ -248,15 +248,6 @@ export default function Home() {
 
       </FlowArt>
 
-      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-16" aria-labelledby="explore-portfolio">
-        <h2 id="explore-portfolio" className="mb-4 text-3xl font-bold">More from Hardik Yadav</h2>
-        <div className="flex flex-wrap gap-x-6 gap-y-3 text-orange-300">
-          <Link href="/about" className="underline underline-offset-4">Who is Hardik Yadav?</Link>
-          <a href="https://github.com/Fullstack-Hardik" className="underline underline-offset-4">Hardik Yadav on GitHub</a>
-          <Link href="/blog" className="underline underline-offset-4">Web development and AI articles</Link>
-        </div>
-      </section>
-
       {/* Footer Section */}
       <Footer />
 

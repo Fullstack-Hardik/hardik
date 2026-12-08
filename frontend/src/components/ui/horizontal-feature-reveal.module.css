@@ -25,29 +25,33 @@
 @keyframes moveServices {
   to { transform: translateX(-80%); }
 }
-@media (min-width: 1024px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+/* Keep the original pinned, full-width panels on touch and desktop. */
+@media (min-height: 540px) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) and (timeline-scope: --services) {
     .section { timeline-scope: --services; }
-    .viewport {
-      height: 385svh; padding: 0; overflow: clip; view-timeline: --services block;
-    }
-    .header {
-      position: sticky; top: 0; height: 6rem; padding-top: 1.5rem;
-      z-index: 1; pointer-events: none;
-    }
+    .viewport { height: 250svh; padding: 0; overflow: clip; view-timeline: --services block; }
+    .header { position: sticky; top: 0; height: 5rem; padding-top: 1.5rem; z-index: 1; pointer-events: none; }
     .hint { display: none; }
     .track {
-      position: sticky; top: 0; margin-top: -6rem; height: 100svh;
-      width: 500%; overflow: visible; scroll-snap-type: none;
+      position: sticky; top: 0; margin-top: -5rem; height: 100svh; width: 500%;
+      overflow: visible; scroll-snap-type: none;
       animation: moveServices linear both;
       animation-timeline: --services;
       animation-range: contain 0% contain 100%;
     }
-    .slide { flex: 0 0 20%; min-width: 0; padding: 6rem clamp(2rem, 7vw, 7rem) 2rem; display: grid; place-items: center; }
-    .content {
-      width: 100%; max-width: 76rem; height: auto; grid-template-columns: minmax(0, 1fr) minmax(15rem, 360px);
-      gap: clamp(2rem, 6vw, 5rem); border: 0; padding: 0; background: transparent;
-    }
-    .image { aspect-ratio: 4 / 5; max-height: 65svh; }
+    .slide { flex: 0 0 20%; min-width: 0; padding: 5rem 1.5rem 1.5rem; display: grid; place-items: center; }
+    .content { width: 100%; max-width: 80rem; height: auto; gap: 1.25rem; border: 0; padding: 0; background: transparent; }
+    .image { aspect-ratio: 4 / 3; max-height: 40svh; box-shadow: 8px 8px 0 #ff5800; }
+  }
+}
+
+@media (min-width: 768px) and (min-height: 540px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (timeline-scope: --services) {
+    .viewport { height: 500svh; }
+    .header { height: 6rem; padding-top: 2rem; }
+    .track { margin-top: -6rem; }
+    .slide { padding: 6rem clamp(2rem, 6vw, 5rem) 2rem; }
+    .content { grid-template-columns: minmax(0, 1fr) minmax(15rem, 400px); gap: clamp(2rem, 6vw, 5rem); }
+    .image { max-height: 72svh; aspect-ratio: 4 / 6; box-shadow: 12px 12px 0 #ff5800; }
   }
 }

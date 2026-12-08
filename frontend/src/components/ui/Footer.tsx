@@ -56,7 +56,7 @@ export function Footer() {
           </div>
 
           <p className="text-zinc-600 text-sm mt-4 md:mt-0 text-center md:text-right">
-            © {new Date().getFullYear()} Hardik Yadav. <small className="ml-1 whitespace-nowrap text-zinc-500">v2.1</small>
+            © {new Date().getFullYear()} HRDK Developers. <small className="ml-1 whitespace-nowrap text-zinc-500">v2.1</small>
           </p>
         </div>
       </div>

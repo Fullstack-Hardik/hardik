@@ -29,7 +29,7 @@ export function HorizontalFeatureReveal() {
                   <p className="max-w-xl text-base leading-relaxed text-zinc-300 lg:text-xl">{service.text}</p>
                 </div>
                 <div className={styles.image}>
-                  <Image src={`/services/${service.image}.webp`} alt={service.alt} fill sizes="(min-width: 1024px) 360px, (min-width: 640px) 320px, 80vw" className="object-cover" />
+                  <Image src={`/services/${service.image}.webp`} alt={service.alt} fill sizes="(min-width: 1024px) 400px, (min-width: 768px) 400px, 88vw" className="object-cover" />
                 </div>
               </div>
             </li>
