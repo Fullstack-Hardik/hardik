@@ -40,6 +40,7 @@ export function Footer() {
               <a href="/about" className="hover:text-white transition-colors">About</a>
               <a href="/gallery" className="hover:text-white transition-colors">Gallery</a>
               <a href="/blog" className="hover:text-white transition-colors">Blog</a>
+              <a href="/news" className="hover:text-white transition-colors">News</a>
               <a href="/space" className="hover:text-white transition-colors">Space</a>
               <a href="/playground" className="hover:text-white transition-colors">Playground</a>
               <a href="/faqs" className="hover:text-white transition-colors">FAQs</a>

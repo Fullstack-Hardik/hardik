@@ -16,6 +16,7 @@ export default function Navbar({ zIndex = 50 }: { zIndex?: number }) {
     { name: "Projects", href: "/projects" },
     { name: "Gallery", href: "/gallery" },
     { name: "Blog", href: "/blog" },
+    { name: "News", href: "/news" },
     { name: "Space", href: "/space" },
     { name: "Playground", href: "/playground" },
     { name: "FAQs", href: "/faqs" },
@@ -35,7 +36,7 @@ export default function Navbar({ zIndex = 50 }: { zIndex?: number }) {
         
         {/* Desktop Navigation */}
         <div className="hidden lg:flex items-center gap-3 xl:gap-6">
-          <nav className="flex items-center gap-3 xl:gap-6 text-[15px] xl:text-[16px] font-medium tracking-wide">
+          <nav className="flex items-center gap-2.5 xl:gap-5 text-[14px] xl:text-[16px] font-medium tracking-wide">
             {links.map((link) => (
               <Link 
                 key={link.name} 

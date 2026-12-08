@@ -1,0 +1,9 @@
+# Technology News setup
+
+- Server code lives in `frontend/src/server/news/` and the read-only JSON route is `/api/news`.
+- The server-rendered page and browser topic filters are in `frontend/src/app/news/`. The client gets only normalized, public story data.
+- Copy `frontend/.env.example` to the ignored `frontend/.env.local` for local development. In Vercel, add a **new** `RAPIDAPI_KEY` as a Production secret on the **hardik** project, then redeploy. Never use `NEXT_PUBLIC_` for keys or paste a replacement key into chat. Revoke any key previously posted publicly or in chat.
+- With a valid key and subscription, the server uses the [RapidAPI Technology endpoint](https://rapidapi.com/bfd-id/api/google-news13/playground/apiendpoint_410eacc9-dfcb-46d9-8603-d0a4c98cad95). Provider results are reused for 48 hours to limit usage. The public [Hacker News API](https://github.com/HackerNews/API) supplies a labeled tech selection if the key is missing, the primary feed fails, or it has no eligible items. Its cache refreshes after three hours. Refresh is triggered by visits after the interval; there is no cron or always-running process.
+- Each visit filters out items at least seven days old. The News cards are not permanent entries in the portfolio blog. Hacker News timestamps represent submissions, not necessarily publication.
+- Default briefs are assembled automatically without paid AI. If you want optional model-written briefs where the upstream feed includes an excerpt, configure `NEWS_AI_GATEWAY_API_KEY` and `NEWS_AI_MODEL` (an AI Gateway `provider/model` ID). This is opt-in and may incur charges. At most the first four ranked stories in a response are eligible. Model output is clearly labeled and links to the original.
+- If no source can be reached, the UI shows an unavailable state, not fabricated headlines.
