@@ -12,7 +12,7 @@ const projects = [
     title1: "Olive Health",
     title2: "Care Clinic",
     description: "Trusted homeopathic & holistic care clinic in Pune led by Dr. Nisha Solomon, providing gentle, evidence-based treatments.",
-    imageSrc: "/proj_olive.png",
+    imageSrc: "/services/interface-design.webp",
     linkTo: "https://www.olivehealthcareclinic.com/",
     index: "01",
     label: "Healthcare",
@@ -23,7 +23,7 @@ const projects = [
     title1: "Divine Wheel",
     title2: "Of Fortune",
     description: "A platform for spiritual guidance offering private readings, energy sessions and sacred goods with Natassha Sharrma.",
-    imageSrc: "/proj_divine.png",
+    imageSrc: "/proj_jewelry.png",
     linkTo: "https://divinewheeloffortune.com/",
     index: "02",
     label: "Spiritual",
@@ -49,7 +49,7 @@ const projects = [
     linkTo: "https://vertexcrm.vercel.app/",
     index: "04",
     label: "Management",
-    technologies: ["Next.js", "Prisma", "PostgreSQL"],
+    technologies: ["Next.js", "Node.js", "Express", "MongoDB"],
     working: "An employee management system featuring live messaging, task assignment, and activity tracking dashboards."
   },
   {
@@ -122,7 +122,7 @@ const projects = [
 
 const HERO_IMAGES = projects.map(p => ({
   src: p.imageSrc,
-  alt: p.title1
+  alt: p.index === "01" || p.index === "02" ? "Decorative website design illustration" : `${p.title1} ${p.title2} project illustration`
 }));
 
 export default function ProjectsPage() {
@@ -139,11 +139,11 @@ export default function ProjectsPage() {
           <div className="relative z-10 flex h-full flex-col items-center justify-center py-12 text-center pointer-events-none">
             <div className="px-6 mb-8 mt-20">
               <h1 className="text-balance text-5xl font-medium tracking-tight text-white sm:text-6xl drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)]">
-                Our Showcase
+                Website &amp; Full-Stack Projects
               </h1>
             </div>
             <p className="max-w-md text-balance px-6 text-sm text-zinc-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-              Discover a gallery of cutting-edge applications, engaging websites, and digital experiences we've crafted.
+              Explore website and application projects by Hardik Yadav, from client sites to developer tools.
             </p>
           </div>
         </ImageStreamHero>

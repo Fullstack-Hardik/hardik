@@ -12,13 +12,13 @@ import {
   ArrowRight,
   Zap,
 } from "lucide-react"
-import { motion, useScroll, useTransform, useInView } from "framer-motion"
+import { motion, useScroll, useTransform } from "framer-motion"
 import Link from "next/link"
 import Image from "next/image"
+import { BIO, GITHUB_URL, LINKEDIN_URL, PORTRAIT } from "@/lib/site"
 
 export default function AboutUsSection() {
   const sectionRef = useRef<HTMLDivElement>(null)
-  const isInView = useInView(sectionRef, { once: false, amount: 0.1 })
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -109,8 +109,8 @@ export default function AboutUsSection() {
 
       <motion.div
         className="container mx-auto max-w-6xl relative z-10"
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
+        initial={false}
+        animate="visible"
         variants={containerVariants}
       >
         {/* Header */}
@@ -141,7 +141,16 @@ export default function AboutUsSection() {
           variants={itemVariants}
         >
           <p>
-            Hardik Yadav (HRDK) is a full-stack developer based in Saharanpur, Uttar Pradesh, India, working across React, Next.js, Node.js, and MongoDB. He builds and ships full-stack products including HRDKPen Code IDE and VertexCRM. Find his work on GitHub and LinkedIn.
+            {BIO}
+          </p>
+          <p>
+            I built HRDKPen, a browser-based coding workspace, and worked on VertexCRM, an employee task and messaging dashboard.
+            My <Link className="text-orange-300 underline" href="/projects">project portfolio</Link> shows the stack and how each product works.
+            I also write <Link className="text-orange-300 underline" href="/blog">developer notes</Link> on web development and AI.
+          </p>
+          <p className="text-sm">
+            GitHub: <a href={GITHUB_URL} className="text-orange-300 underline">Fullstack-Hardik</a>
+            {" · "}<a href={LINKEDIN_URL} className="text-orange-300 underline">Hardik Yadav on LinkedIn</a>
           </p>
         </motion.div>
 
@@ -169,13 +178,13 @@ export default function AboutUsSection() {
             <motion.div className="relative w-full max-w-xs" variants={itemVariants}>
               <motion.div
                 className="rounded-3xl overflow-hidden bg-zinc-900 border border-white/10 p-8 flex flex-col items-center text-center shadow-2xl shadow-orange-500/10"
-                initial={{ scale: 0.9, opacity: 0 }}
+                initial={false}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
                 whileHover={{ scale: 1.03, transition: { duration: 0.3 } }}
               >
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-orange-500 to-orange-700 flex items-center justify-center text-white text-3xl font-black mb-4 shadow-lg overflow-hidden border-2 border-orange-500/30">
-                  <Image src="/hardik-about.jpg" alt="Hardik Yadav" width={80} height={80} className="w-full h-full object-cover" />
+                <div className="w-36 h-36 rounded-full bg-gradient-to-br from-orange-500 to-orange-700 flex items-center justify-center text-white text-3xl font-black mb-4 shadow-lg overflow-hidden border-2 border-orange-500/30">
+                  <Image src={PORTRAIT} alt="Portrait of Hardik Yadav, full-stack web developer" width={288} height={288} sizes="144px" className="w-full h-full object-cover" />
                 </div>
                 <h3 className="text-xl font-bold text-white mb-1">Hardik Yadav</h3>
                 <p className="text-orange-400 text-xs uppercase tracking-widest font-semibold mb-4">
@@ -209,7 +218,7 @@ export default function AboutUsSection() {
                 style={{ y: y1 }}
               />
               <motion.div
-                className="absolute -bottom-6 -left-10 w-20 h-20 rounded-full bg-cyan-500/20 backdrop-blur-md"
+                className="absolute -bottom-6 -left-10 w-36 h-36 rounded-full bg-cyan-500/20 backdrop-blur-md"
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 1.1 }}

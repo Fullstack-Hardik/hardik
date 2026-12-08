@@ -1,7 +1,8 @@
 import React from "react";
 import { Skiper39 } from "@/components/ui/crowd-canvas";
-import { Phone, Mail } from "lucide-react";
-import { FaTwitter, FaGithub, FaLinkedin, FaInstagram, FaWhatsapp, FaGlobe } from "react-icons/fa";
+import Link from "next/link";
+import { Mail } from "lucide-react";
+import { FaGithub, FaLinkedin, FaInstagram, FaWhatsapp, FaGlobe } from "react-icons/fa";
 
 export function Footer() {
   return (
@@ -17,14 +18,14 @@ export function Footer() {
           Let's Build Something<br/><span className="text-zinc-500">Extraordinary.</span>
         </h2>
         
-        <button className="h-14 px-10 rounded-full bg-white text-black font-semibold shadow-2xl flex items-center gap-4 hover:scale-105 hover:bg-zinc-100 transition-all group mb-24">
+        <Link href="/contact" className="h-14 px-10 rounded-full bg-white text-black font-semibold shadow-2xl flex items-center gap-4 hover:scale-105 hover:bg-zinc-100 transition-all group mb-24">
           Start a Project
           <div className="w-8 h-8 rounded-full bg-black flex items-center justify-center transform group-hover:translate-x-1 transition-transform">
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M3 7H11M11 7L7 3M11 7L7 11" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </div>
-        </button>
+        </Link>
 
         <div className="w-full flex flex-col xl:flex-row justify-between items-center gap-8 pt-8 border-t border-white/10 bg-[#050505]/80 backdrop-blur-sm p-4 rounded-xl flex-wrap overflow-hidden">
           <div className="flex items-center gap-3 flex-shrink-0">
@@ -55,7 +56,7 @@ export function Footer() {
           </div>
 
           <p className="text-zinc-600 text-sm mt-4 md:mt-0 text-center md:text-right">
-            © {new Date().getFullYear()} HRDK Developers. All rights reserved.
+            © {new Date().getFullYear()} Hardik Yadav. <small className="ml-1 whitespace-nowrap text-zinc-500">v2.1</small>
           </p>
         </div>
       </div>

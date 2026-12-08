@@ -1,0 +1,53 @@
+.section { position: relative; background: #050505; color: white; }
+.viewport { padding-block: 2.5rem 1rem; }
+.header { padding-inline: clamp(1.5rem, 6vw, 5rem); }
+.hint { margin-top: .75rem; color: #a1a1aa; font-size: .875rem; }
+.track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #ff5800 #27272a;
+  scrollbar-width: thin;
+}
+.track:focus-visible { outline: 2px solid #ff9b66; outline-offset: -2px; }
+.slide { flex: 0 0 min(90%, 37rem); padding: 1rem 1.5rem; scroll-snap-align: start; }
+.content {
+  height: 100%; display: grid; align-items: center; gap: 1.5rem;
+  padding: 1.25rem; border: 1px solid #27272a; border-radius: 1.5rem; background: #101010;
+}
+.image {
+  position: relative; width: 100%; aspect-ratio: 4 / 3;
+  overflow: hidden; border-radius: 1rem; background: #18181b;
+  box-shadow: 5px 5px 0 #ff5800;
+}
+
+/* Native scroll-driven transform: no scroll event, JS spring, or layout reads. */
+@keyframes moveServices {
+  to { transform: translateX(-80%); }
+}
+@media (min-width: 1024px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (timeline-scope: --services) {
+    .section { timeline-scope: --services; }
+    .viewport {
+      height: 385svh; padding: 0; overflow: clip; view-timeline: --services block;
+    }
+    .header {
+      position: sticky; top: 0; height: 6rem; padding-top: 1.5rem;
+      z-index: 1; pointer-events: none;
+    }
+    .hint { display: none; }
+    .track {
+      position: sticky; top: 0; margin-top: -6rem; height: 100svh;
+      width: 500%; overflow: visible; scroll-snap-type: none;
+      animation: moveServices linear both;
+      animation-timeline: --services;
+      animation-range: contain 0% contain 100%;
+    }
+    .slide { flex: 0 0 20%; min-width: 0; padding: 6rem clamp(2rem, 7vw, 7rem) 2rem; display: grid; place-items: center; }
+    .content {
+      width: 100%; max-width: 76rem; height: auto; grid-template-columns: minmax(0, 1fr) minmax(15rem, 360px);
+      gap: clamp(2rem, 6vw, 5rem); border: 0; padding: 0; background: transparent;
+    }
+    .image { aspect-ratio: 4 / 5; max-height: 65svh; }
+  }
+}

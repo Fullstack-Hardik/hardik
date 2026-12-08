@@ -1,20 +1,18 @@
 "use client";
 
 import React from "react";
-import { Outfit } from "next/font/google";
 import { Footer } from "@/components/ui/Footer";
 import { Skiper30 } from "@/components/ui/parallax-gallery";
 import { Skiper47 } from "@/components/ui/carousel-gallery";
 import { Skiper17 } from "@/components/ui/sticky-cards";
 import Navbar from "@/components/ui/Navbar";
 
-const premiumFont = Outfit({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"] });
 
 export default function GalleryPage() {
 
 
   return (
-    <main className={`w-full relative min-h-screen bg-black text-white ${premiumFont.className}`}>
+    <main className="relative min-h-screen w-full bg-black text-white">
       
       <Navbar zIndex={50} />
 

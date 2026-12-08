@@ -2,9 +2,9 @@
 
 import React, { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import LogoLoop from "@/components/ui/LogoLoop";
 import { SiReact, SiNextdotjs, SiTypescript, SiTailwindcss, SiPython, SiNodedotjs, SiFigma, SiGooglecloud, SiFirebase } from "react-icons/si";
-import { Outfit } from "next/font/google";
 
 import { HorizontalFeatureReveal } from "@/components/ui/horizontal-feature-reveal";
 const MagicBento = dynamic(() => import("@/components/ui/MagicBento"));
@@ -14,16 +14,30 @@ const Footer = dynamic(() => import("@/components/ui/Footer").then(mod => mod.Fo
 import Navbar from "@/components/ui/Navbar";
 import { TypingDemo } from "@/components/ui/TypingDemo";
 
-const premiumFont = Outfit({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"] });
 
 export default function Home() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    // Failsafe: If the video is already cached and loaded before events fire
-    if (videoRef.current && videoRef.current.readyState >= 3) {
-      window.dispatchEvent(new Event('hide-loader'));
+    const video = videoRef.current;
+    if (!video) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = true;
+    function sync() {
+      if (!video) return;
+      if (preference.matches || !visible || document.hidden) video.pause();
+      else void video.play().catch(() => { /* Poster remains visible when autoplay is unavailable. */ });
     }
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: 0.1 });
+    observer.observe(video);
+    preference.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    sync();
+    return () => {
+      observer.disconnect();
+      preference.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
   }, []);
 
   const techLogos = [
@@ -39,26 +53,21 @@ export default function Home() {
   ];
 
   return (
-    <main className={`w-full relative min-h-screen bg-black text-white ${premiumFont.className}`}>
+    <main className="relative min-h-screen w-full bg-black text-white">
       
       {/* Hero Section */}
       <section className="relative w-full h-[100svh] min-h-[600px] flex flex-col items-center justify-center overflow-hidden">
         <video 
           ref={videoRef}
           className="absolute inset-0 z-0 w-full h-full object-cover pointer-events-none opacity-40" 
-          autoPlay 
           muted 
           loop 
           playsInline 
           disablePictureInPicture 
           aria-hidden="true"
-          preload="auto"
-          poster="/og-image.png"
+          preload="none"
+          poster="/hardik-yadav-poster.webp"
           style={{ backgroundColor: '#050505' }}
-          onCanPlay={() => window.dispatchEvent(new Event('hide-loader'))}
-          onCanPlayThrough={() => window.dispatchEvent(new Event('hide-loader'))}
-          onLoadedData={() => window.dispatchEvent(new Event('hide-loader'))}
-          onError={() => window.dispatchEvent(new Event('hide-loader'))}
         >
           <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_064556_051587f1-74a1-4336-8c05-4dde3594ed05.mp4" type="video/mp4" />
         </video>
@@ -73,17 +82,16 @@ export default function Home() {
             <span className="text-zinc-300 text-5xl md:text-6xl lg:text-[4rem] mt-2">Full-Stack & AI Builder.</span>
           </h1>
           <p className="text-zinc-300 font-light text-lg md:text-xl max-w-2xl mb-10 drop-shadow-lg">
-            I am Hardik Yadav—a Full-Stack Developer, AI Builder, and UX Designer.<br className="hidden md:block"/>
-            I craft scalable web architectures and intelligent systems that solve complex problems.
+            I’m Hardik Yadav (<span lang="hi">हार्दिक यादव</span>), a full-stack web developer in Saharanpur, India. I build websites, business dashboards, and AI-assisted web apps with React, Next.js, and Node.js.
           </p>
-          <button className="h-12 px-8 rounded-lg bg-white text-black font-semibold shadow-xl flex items-center gap-4 hover:bg-zinc-200 transition-colors group">
+          <Link href="/projects" className="h-12 px-8 rounded-lg bg-white text-black font-semibold shadow-xl flex items-center gap-4 hover:bg-zinc-200 transition-colors group">
             View My Work
             <div className="w-8 h-8 rounded-md bg-black flex items-center justify-center transform group-hover:translate-x-1 transition-transform">
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M3 7H11M11 7L7 3M11 7L7 11" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </div>
-          </button>
+          </Link>
         </div>
 
         {/* Tech Stack Marquee Banner */}
@@ -132,13 +140,13 @@ export default function Home() {
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">01 — About Me</p>
           <hr className="my-[2vw] border-none border-t border-zinc-700" />
           <div>
-            <h1 className="text-[clamp(3rem,8vw,8rem)] font-bold leading-[0.9] uppercase tracking-tight">
+            <h2 className="text-[clamp(3rem,8vw,8rem)] font-bold leading-[0.9] uppercase tracking-tight">
               Beyond
               <br />
               The
               <br />
               Code
-            </h1>
+            </h2>
           </div>
           <hr className="my-[2vw] border-none border-t border-zinc-700" />
           <p className="mt-auto max-w-[50ch] text-[clamp(1rem,2vw,1.5rem)] font-light leading-relaxed text-zinc-300">
@@ -239,6 +247,15 @@ export default function Home() {
         </FlowSection>
 
       </FlowArt>
+
+      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-16" aria-labelledby="explore-portfolio">
+        <h2 id="explore-portfolio" className="mb-4 text-3xl font-bold">More from Hardik Yadav</h2>
+        <div className="flex flex-wrap gap-x-6 gap-y-3 text-orange-300">
+          <Link href="/about" className="underline underline-offset-4">Who is Hardik Yadav?</Link>
+          <a href="https://github.com/Fullstack-Hardik" className="underline underline-offset-4">Hardik Yadav on GitHub</a>
+          <Link href="/blog" className="underline underline-offset-4">Web development and AI articles</Link>
+        </div>
+      </section>
 
       {/* Footer Section */}
       <Footer />

@@ -1,14 +1,7 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Projects | Hardik Yadav",
-  description: "Explore the portfolio of Hardik Yadav, featuring full-stack applications, AI integrations, and digital platforms.",
-};
+export const metadata = pageMetadata("/projects", "Website & Full-Stack Projects", "Explore websites and applications by Hardik Yadav, including the HRDKPen code editor, VertexCRM, and client projects.");
 
-export default function ProjectsLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }

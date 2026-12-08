@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { Outfit } from "next/font/google";
 import { Footer } from "@/components/ui/Footer";
 import { Skiper28 } from "@/components/ui/perspective-text-scroll";
 import { Mail, MapPin, Phone, Heart, BrainCircuit } from "lucide-react";
@@ -9,13 +8,12 @@ import Navbar from "@/components/ui/Navbar";
 import MercuryContactForm from "@/components/ui/mercury-contact-form";
 import BorderGlow from "@/components/ui/BorderGlow";
 
-const premiumFont = Outfit({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"] });
 
 export default function ContactPage() {
 
 
   return (
-    <main className={`w-full relative min-h-screen bg-black text-white ${premiumFont.className}`}>
+    <main className="relative min-h-screen w-full bg-black text-white">
       
       <Navbar zIndex={50} />
 

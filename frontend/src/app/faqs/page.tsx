@@ -1,190 +1,74 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { ChevronDown, MessageCircleQuestion } from "lucide-react";
-import GlyphPortal from "@/components/ui/glyph-portal";
-import Beams from "@/components/ui/Beams";
-import { Footer } from "@/components/ui/Footer";
-import Navbar from "@/components/ui/Navbar";
-import { motion, AnimatePresence } from "framer-motion";
-import { Outfit } from "next/font/google";
 import Link from "next/link";
-import FaqSection from "@/components/ui/habit-faq-scroller";
-import TabbedFaq from "@/components/ui/TabbedFaq";
+import { Plus } from "lucide-react";
+import Navbar from "@/components/ui/Navbar";
+import { Footer } from "@/components/ui/Footer";
+import { BIO, GITHUB_URL } from "@/lib/site";
 
-const premiumFont = Outfit({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700", "900"] });
-
-const faqs = [
-  {
-    question: "Who is Hardik Yadav and what is Hardik coding?",
-    answer: "Hardik Yadav is a full-stack developer and software engineer who builds web applications, APIs, AI-powered products and digital experiences. 'Hardik coding' represents his methodology of writing clean, scalable code across frontend, backend, databases, deployment and UI/UX."
-  },
-  {
-    question: "What does Hardik Yadav do?",
-    answer: "Hardik works across the full stack — from building responsive React and Next.js frontends to designing REST APIs with Node.js and Express, managing MongoDB and PostgreSQL databases, deploying to cloud platforms and integrating AI capabilities into web applications."
-  },
-  {
-    question: "What technologies does Hardik use?",
-    answer: "Hardik's core stack includes React, Next.js, TypeScript, JavaScript, Node.js, Express.js, MongoDB, PostgreSQL, Tailwind CSS, and modern cloud infrastructure including Vercel and AWS. He also works with AI/LLM integrations and developer tooling."
-  },
-  {
-    question: "How does Hardik utilize AI in modern software?",
-    answer: "Yes. Hardik integrates AI and LLM capabilities into web applications, from intelligent product features and automation to AI-powered workflows. He focuses on doing this without compromising user experience."
-  },
-  {
-    question: "Can I hire Hardik for a web project?",
-    answer: "Yes, Hardik is available for web development projects, collaborations and consulting. Visit the Contact page to get in touch and discuss your project requirements."
-  },
-  {
-    question: "Where can I see Hardik's projects?",
-    answer: "You can explore Hardik's work on the Projects page of this website, which includes real full-stack applications with case studies covering architecture, technology stack, challenges and outcomes."
-  },
-  {
-    question: "What is coding and how do you write instructions for computers?",
-    answer: "Coding is the process of using programming languages to write instructions that a computer can execute. It involves computer science principles and environments to build software. Whether it's languages like Python or HTML CSS, learning coding allows you to build digital solutions."
-  },
-  {
-    question: "Is HRDK Developers a software company in Saharanpur and Delhi?",
-    answer: "Yes, HRDK Developers is a leading software company in Saharanpur, UP, providing services across the National Capital Territory of Delhi and beyond. Use the Contact page on this website to connect."
-  }
+const sections = [
+  { id: "about-hardik", title: "About Hardik Yadav", questions: [
+    { q: "Who is Hardik Yadav?", a: BIO + " He built HRDKPen, a coding workspace, and has worked on dashboard projects such as VertexCRM.", href: "/about", label: "Read Hardik’s profile" },
+    { q: "Where can I see Hardik Yadav’s GitHub and project work?", a: "Hardik uses Fullstack-Hardik on GitHub. The portfolio’s Projects page shows examples of websites and web apps, what they do, and the technologies they use.", href: GITHUB_URL, label: "Open GitHub profile" },
+    { q: "Where can I read Hardik’s web development and AI articles?", a: "The portfolio blog covers React, Next.js, Node.js, and systems topics such as MCP, AI inference, and GPU manufacturing.", href: "/blog", label: "Browse all articles" },
+  ] },
+  { id: "website-development", title: "Website development", questions: [
+    { q: "What kinds of websites and apps do you build?", a: "I build company websites, portfolios, content sites, and web apps such as internal dashboards. Tell me what visitors or staff need to do, and we can pick a project scope around that.", href: "/projects", label: "See website and app projects" },
+    { q: "How much does a custom website cost?", a: "There is no single price. A few informational pages and a site with login, an admin panel, and payments are different projects. Send your page list, must-have features, and target date for a scoped quote. Ask for hosting and ongoing support to be listed separately." },
+    { q: "How long does a website take to build?", a: "It depends on the scope and how quickly copy, images, and feedback are ready. A design preview and a review round help catch misunderstandings before development. The schedule should show when I need your input as well as when I can deliver." },
+    { q: "Should I choose a static website or a full-stack application?", a: "Use a static or pre-rendered site for services, portfolios, or pages that rarely change. Add a backend when the product needs accounts, permissions, payments, bookings, or data that users can edit. A site can still serve fast public pages while using a backend for private features." },
+    { q: "Can I edit pages and blog posts without touching code?", a: "Yes, if a CMS or an admin panel is included in the scope. A useful setup lets editors save drafts, preview them, and publish separately from deployment. For a small site with rare updates, a file-based blog may be simpler." },
+  ] },
+  { id: "seo-and-hosting", title: "Search, performance and hosting", questions: [
+    { q: "Can Google index a dynamic blog or a page backed by a database?", a: "Yes. Give each published page a public URL, serve the article content in the HTML where practical, link it from the site, and add it to the sitemap. Private drafts should stay out of search. Being indexable does not guarantee appearing in results." },
+    { q: "What should a website include for technical SEO?", a: "At minimum, give each page a specific title and canonical URL, use crawlable navigation and clear headings, and test the sitemap and mobile experience. I also check the site for broken links and missing or unnecessarily large images." },
+    { q: "Can you guarantee the first spot in Google or in AI search?", a: "No. I can improve how easily people and search engines find and understand the site. Ranking and AI citations are decided by the search platform, not by a setting that a developer can turn on." },
+    { q: "Can you help with a site that feels slow on mobile?", a: "Yes. First I check whether the delay comes from large images or video, scripts, rendering, or the server. Then I prioritize changes by what users actually experience, such as whether the page responds promptly to a tap or starts showing useful content quickly." },
+    { q: "Who owns the domain and hosting after launch?", a: "For a client website, I recommend registering the domain and hosting under the client’s account and granting developer access as needed. We should agree up front who pays renewals and who handles updates, backups, and support." },
+  ] },
+  { id: "learning-web-development", title: "Learning web development", questions: [
+    { q: "Where should I start if I am new to web development?", a: "Build a small page with HTML and CSS, then use JavaScript to validate a form or filter a list. That gives you a reason to learn layout, events, and state before you add a framework." },
+    { q: "Should I learn React or Next.js first?", a: "Start with React components, props, state, and forms. Once you can build a small React app, add Next.js when you need routing, server-rendered content, or a project with frontend and server code together." },
+    { q: "What is the difference between frontend and backend?", a: "The frontend handles the screen and the user’s interactions. The backend handles work that must stay on the server, such as checking permissions and writing data. For example, a checkout button is frontend, but checking the price and recording the order are backend work." },
+  ] },
+  { id: "ai-and-collaboration", title: "AI and working together", questions: [
+    { q: "When does an AI feature make sense for a website?", a: "Start with a task a user already has trouble finishing. A searchable help assistant can make sense if it can answer from reliable documents. A normal search or filter is often a better fit when users just need to find an item quickly." },
+    { q: "Can we use AI to draft posts or FAQs?", a: "Yes. I recommend reviewing the draft, checking sources and examples, and adding original project details before publishing. A queue of reviewed drafts is more useful than a daily feed of generic articles." },
+    { q: "What should I share before asking for a quote?", a: "Send the site’s goal, audience, key pages or features, any existing domain or design references, and the earliest useful launch date. If you already have content or a budget range, include it so I can recommend a realistic first release.", href: "/contact", label: "Contact Hardik" },
+  ] },
 ];
 
-const faqData = {
-  mainTitle: "Frequently Asked Questions",
-  mainSubtitle: "Have questions? We've got answers. If you can't find what you're looking for, feel free to contact us.",
-  rows: [
-    {
-      id: 'row1',
-      speed: '25s',
-      direction: 'left' as const,
-      faqItems: [
-        { id: 'q1', question: "Who is Hardik Yadav?", answer: "A full-stack developer & AI builder." },
-        { id: 'q2', question: "What tech stack?", answer: "React, Next.js, Node.js, AI." },
-        { id: 'q3', question: "Location?", answer: "Saharanpur, India." },
-      ]
-    }
-  ]
-};
-
 export default function FAQsPage() {
-  const [currentWord, setCurrentWord] = useState("FAQS");
-  
-  useEffect(() => {
-    // Smoothly transition between FAQS and ANSWERS every 4 seconds
-    const timer = setInterval(() => {
-      setCurrentWord(prev => prev === "FAQS" ? "ANSWERS" : "FAQS");
-    }, 4000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map(faq => ({
-      "@type": "Question",
-      "name": faq.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.answer
-      }
-    }))
-  };
-
   return (
-    <>
-      {/* SEO Schema for FAQs */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
-      />
-
-      {/* 
-        Removed overflow-hidden and fixed height from main wrapper 
-        to allow native window scrolling for touchpads and mobile devices.
-      */}
-      <main className="w-full bg-[#050505] selection:bg-[#ff5800] selection:text-white">
-        <div 
-          tabIndex={0} 
-          role="region" 
-          aria-label="Answers. Scroll to step inside."
-          style={{ width: "100%", background: "#050505" }}
-        >
-          <GlyphPortal 
-            word={currentWord} 
-            fontFamily={premiumFont.style.fontFamily} 
-            fontWeight={900} 
-            scrollLength={2.4} 
-            interactive={true} 
-            annotations={false} 
-            enterLabel="Find Answers"
-            background={
-              <div className="absolute inset-0 z-0">
-                <Beams 
-                  backgroundColor="#050505" 
-                  beamColor="#ffffff" 
-                  lightColor="#ffbb88" 
-                  noiseIntensity={0.8}
-                  speed={1.5}
-                  scale={0.4}
-                />
-                <div 
-                  className="absolute inset-0 backdrop-blur-[12px] bg-[#050505]/30 pointer-events-none transition-opacity duration-300"
-                  style={{
-                    opacity: 'calc(var(--gp-progress, 0) * 1.5)'
-                  }}
-                />
-              </div>
-            }
-            style={{ 
-              fontFamily: premiumFont.style.fontFamily,
-              "--gp-paper": "#050505",
-              "--gp-ink": "#ffffff",
-              "--gp-field": "#050505",
-              "--gp-foreground": "#ffffff"
-            } as any}
-            front={
-              <>
-                <Navbar zIndex={50} />
-                
-                <div className="absolute bottom-[10%] left-0 right-0 flex justify-center pointer-events-none">
-                  <span className="text-[#ffffff] text-sm tracking-widest uppercase animate-pulse opacity-70">Scroll to enter ↓</span>
-                </div>
-              </>
-            }
-          >
-            {/* CONTENT INSIDE THE PORTAL */}
-            <div className="w-full max-w-5xl mx-auto px-6 pt-32 pb-24 md:pt-40 md:pb-32 flex flex-col items-center min-h-screen relative z-10 pointer-events-auto overflow-x-hidden">
-              <div className="w-full flex justify-center mb-20">
-                <FaqSection data={faqData} />
-              </div>
-              
-              <div className="w-full mb-12">
-                <TabbedFaq />
-              </div>
-
-              <motion.div 
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-                className="mt-32 p-12 md:p-16 rounded-[3rem] bg-zinc-900/50 border border-white/5 w-full text-center relative overflow-hidden backdrop-blur-xl"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-[#ffffff]/10 to-transparent pointer-events-none" />
-                <div className="relative z-10 flex flex-col items-center">
-                  <h3 className="text-3xl font-bold text-white mb-6 tracking-tight">Still have questions?</h3>
-                  <p className="text-xl text-zinc-400 mb-10 max-w-lg mx-auto">
-                    Can't find the answer you're looking for? Please chat to our friendly team.
-                  </p>
-                  <Link href="/contact" className="inline-flex items-center justify-center px-10 py-5 text-sm font-bold uppercase tracking-widest bg-white hover:bg-zinc-200 text-black rounded-full transition-transform hover:scale-105 duration-300">
-                    Contact Us
-                  </Link>
-                </div>
-              </motion.div>
+    <main className="min-h-screen bg-[#050505] text-white">
+      <Navbar />
+      <div className="mx-auto max-w-4xl px-6 pb-24 pt-28 md:pt-40">
+        <header className="mb-12">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-orange-400">Hardik Yadav · FAQs</p>
+          <h1 className="mb-5 text-4xl font-bold tracking-tight md:text-6xl">Website development FAQs</h1>
+          <p className="max-w-2xl text-lg text-zinc-300">Practical answers about working with Hardik, planning a website, and making it easier to find in search.</p>
+          <nav aria-label="FAQ categories" className="mt-8 flex flex-wrap gap-3">
+            {sections.map(({ id, title }) => <a key={id} href={`#${id}`} className="rounded-full border border-zinc-700 px-4 py-2 text-sm text-zinc-200 hover:border-orange-400">{title}</a>)}
+          </nav>
+        </header>
+        {sections.map(({ id, title, questions }, sectionIndex) => (
+          <section className="mb-12 scroll-mt-8" id={id} key={id} aria-labelledby={`${id}-heading`}>
+            <h2 className="mb-4 text-2xl font-semibold" id={`${id}-heading`}>{title}</h2>
+            <div className="space-y-3">
+              {questions.map(({ q, a, href, label }, index) => (
+                <details className="group rounded-2xl border border-white/10 bg-[#111] open:border-orange-400/40" key={q} open={sectionIndex === 0 && index === 0 ? true : undefined}>
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 text-base font-medium focus-visible:outline focus-visible:outline-orange-400 [&::-webkit-details-marker]:hidden">
+                    {q}<Plus className="size-5 shrink-0 text-orange-400 transition-transform group-open:rotate-45" aria-hidden="true" />
+                  </summary>
+                  <div className="space-y-3 px-5 pb-5 leading-relaxed text-zinc-300">
+                    <p>{a}</p>
+                    {href && (href.startsWith("/") ? <Link className="text-orange-300 underline underline-offset-4" href={href}>{label}</Link> : <a className="text-orange-300 underline underline-offset-4" href={href}>{label}</a>)}
+                  </div>
+                </details>
+              ))}
             </div>
-          </GlyphPortal>
-        </div>
-        <Footer />
-      </main>
-    </>
+          </section>
+        ))}
+      </div>
+      <Footer />
+    </main>
   );
 }
