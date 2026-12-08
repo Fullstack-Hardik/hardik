@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -27,11 +27,14 @@ export const FlowSection: React.FC<FlowSectionProps> = ({
   <section
     data-flow-section
     aria-label={ariaLabel}
-    className={cx('relative w-full overflow-hidden lg:min-h-[100svh]', className)}
+    className={cx('relative min-h-[100svh] w-full overflow-hidden', className)}
   >
     <div
       data-flow-inner
-      className="flow-art-container relative flex w-full flex-col justify-between gap-6 px-5 py-10 sm:px-8 sm:py-12 lg:min-h-[100svh] lg:px-[4vw] lg:pb-[4vw] lg:pt-[clamp(2rem,8vw,4vw)]"
+      className={cx(
+        'flow-art-container relative flex min-h-[100svh] w-full flex-col justify-between gap-6 px-[4vw] pt-[clamp(2rem,8vw,4vw)] pb-[4vw]',
+        'will-change-transform',
+      )}
       style={{ transformOrigin: 'bottom left', ...style }}
     >
       {children}
@@ -53,61 +56,75 @@ const FlowArt: React.FC<FlowArtProps> = ({
   'aria-label': ariaLabel = 'Story scroll',
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
   useGSAP(
     () => {
-      const container = containerRef.current;
-      if (!container) return;
+      if (!containerRef.current || reducedMotion) return;
 
-      const motion = gsap.matchMedia();
-      // Pinned panels overlap by design. On small or touch screens, or when
-      // reduced motion is requested, let content determine each panel height.
-      motion.add(
-        '(min-width: 1024px) and (min-height: 780px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
-        () => {
-          const sections = Array.from(container.querySelectorAll<HTMLElement>('[data-flow-section]'));
-          sections.forEach((section, i) => {
-            gsap.set(section, { zIndex: i + 1 });
-
-            const inner = section.querySelector<HTMLElement>('[data-flow-inner]');
-            if (inner && i > 0) {
-              gsap.fromTo(inner, { rotation: 30 }, {
-                rotation: 0,
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: section,
-                  start: 'top bottom',
-                  end: 'top 25%',
-                  scrub: true,
-                },
-              });
-            }
-
-            if (i < sections.length - 1) {
-              ScrollTrigger.create({
-                trigger: section,
-                start: 'bottom bottom',
-                end: 'bottom top',
-                pin: true,
-                pinSpacing: false,
-              });
-            }
-          });
-
-          ScrollTrigger.refresh();
-        },
-        container,
+      const sections = Array.from(
+        containerRef.current.querySelectorAll<HTMLElement>('[data-flow-section]'),
       );
+      if (sections.length === 0) return;
 
-      return () => motion.revert();
+      const triggers: ScrollTrigger[] = [];
+
+      sections.forEach((section, i) => {
+        gsap.set(section, { zIndex: i + 1 });
+
+        const inner = section.querySelector<HTMLElement>('.flow-art-container');
+        if (!inner) return;
+
+        if (i > 0) {
+          gsap.set(inner, { rotation: 30, transformOrigin: 'bottom left' });
+          const tween = gsap.to(inner, {
+            rotation: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top bottom',
+              end: 'top 25%',
+              scrub: true,
+            },
+          });
+          if (tween.scrollTrigger) triggers.push(tween.scrollTrigger);
+        }
+
+        if (i < sections.length - 1) {
+          triggers.push(
+            ScrollTrigger.create({
+              trigger: section,
+              start: 'bottom bottom',
+              end: 'bottom top',
+              pin: true,
+              pinSpacing: false,
+            }),
+          );
+        }
+      });
+
+      ScrollTrigger.refresh();
+
+      return () => {
+        triggers.forEach((t) => t.kill());
+      };
     },
-    { scope: containerRef, dependencies: [childCount(children)], revertOnUpdate: true },
+    { scope: containerRef, dependencies: [childCount(children), reducedMotion] },
   );
 
   return (
     <div
       ref={containerRef}
       aria-label={ariaLabel}
-      className={cx('w-full overflow-x-clip', className)}
+      className={cx('w-full overflow-x-hidden', className)}
     >
       {children}
     </div>

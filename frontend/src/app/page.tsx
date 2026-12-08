@@ -140,13 +140,13 @@ export default function Home() {
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">01 — About Me</p>
           <hr className="my-[2vw] border-none border-t border-zinc-700" />
           <div>
-            <h2 className="text-[clamp(3rem,8vw,8rem)] font-bold leading-[0.9] uppercase tracking-tight">
+            <h1 className="text-[clamp(3rem,8vw,8rem)] font-bold leading-[0.9] uppercase tracking-tight">
               Beyond
               <br />
               The
               <br />
               Code
-            </h2>
+            </h1>
           </div>
           <hr className="my-[2vw] border-none border-t border-zinc-700" />
           <p className="mt-auto max-w-[50ch] text-[clamp(1rem,2vw,1.5rem)] font-light leading-relaxed text-zinc-300">
