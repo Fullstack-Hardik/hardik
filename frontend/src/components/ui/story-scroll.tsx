@@ -27,11 +27,11 @@ export const FlowSection: React.FC<FlowSectionProps> = ({
   <section
     data-flow-section
     aria-label={ariaLabel}
-    className={cx('relative w-full overflow-hidden border-b border-black/10 lg:min-h-[100svh]', className)}
+    className={cx('relative w-full overflow-hidden lg:min-h-[100svh]', className)}
   >
     <div
       data-flow-inner
-      className="flow-art-container relative flex w-full flex-col justify-between gap-8 px-6 py-10 sm:px-10 sm:py-14 lg:min-h-[100svh] lg:px-[4vw] lg:py-[4vw]"
+      className="flow-art-container relative flex w-full flex-col justify-between gap-6 px-5 py-10 sm:px-8 sm:py-12 lg:min-h-[100svh] lg:px-[4vw] lg:pb-[4vw] lg:pt-[clamp(2rem,8vw,4vw)]"
       style={{ transformOrigin: 'bottom left', ...style }}
     >
       {children}

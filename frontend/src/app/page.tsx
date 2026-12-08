@@ -3,7 +3,6 @@
 import React, { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import Image from "next/image";
 import LogoLoop from "@/components/ui/LogoLoop";
 import { SiReact, SiNextdotjs, SiTypescript, SiTailwindcss, SiPython, SiNodedotjs, SiFigma, SiGooglecloud, SiFirebase } from "react-icons/si";
 
@@ -15,59 +14,6 @@ const Footer = dynamic(() => import("@/components/ui/Footer").then(mod => mod.Fo
 import Navbar from "@/components/ui/Navbar";
 import { TypingDemo } from "@/components/ui/TypingDemo";
 
-
-const storyCards = [
-  {
-    chapter: "01 / About me",
-    title: "Beyond the Code",
-    icon: "beyond-code",
-    background: "#18181b",
-    foreground: "#fafafa",
-    intro: "I’m Hardik, a full-stack developer based in Saharanpur. I build websites and software that make practical tasks easier, from finding information on a business website to managing work in a dashboard.",
-    notes: [
-      { title: "Start with the user", copy: "I map the steps a visitor needs to take before designing the page or choosing the tools." },
-      { title: "Build for real conditions", copy: "I check mobile screens, slow connections, empty states, and what happens when something fails." },
-    ],
-  },
-  {
-    chapter: "02 / My skills",
-    title: "Full-Stack Mastery",
-    icon: "stack-mastery",
-    background: "#fd5200",
-    foreground: "#231009",
-    intro: "From the first tap to the database write, I connect the pieces that make a web app work.",
-    notes: [
-      { title: "Frontend", copy: "React, Next.js, and Tailwind CSS for pages that adapt to different screens and remain easy to navigate." },
-      { title: "Backend and data", copy: "Node.js, Express, and MongoDB for APIs, validation, and data that stays organized." },
-      { title: "AI-assisted workflows", copy: "Add AI where it saves a real step, with clear inputs, reviewable outputs, and a way to recover if the result is wrong." },
-    ],
-  },
-  {
-    chapter: "03 / Design principles",
-    title: "Words to Live By",
-    icon: "good-quotes",
-    background: "#fff",
-    foreground: "#18181b",
-    intro: "A good design makes the next step obvious. Good code makes the next change easy.",
-    notes: [
-      { title: "Keep it simple", copy: "Use the clearest solution that works. If the interface needs a long explanation, simplify the flow first." },
-      { title: "Solve the problem first", copy: "Describe the expected outcome in one sentence. The right feature is easier to spot once the goal is clear." },
-    ],
-  },
-  {
-    chapter: "04 / How I work",
-    title: "Think. Plan. Execute.",
-    icon: "working-tips",
-    background: "#2563eb",
-    foreground: "#fff",
-    intro: "I work in small releases so that progress is visible and problems stay manageable.",
-    notes: [
-      { title: "Think", copy: "Write down the goal, the people using the feature, and what a successful result looks like." },
-      { title: "Plan", copy: "Sketch the main screens and follow one request from the interface to the data and back." },
-      { title: "Execute", copy: "Build one complete path, test it on a phone and a desktop, then iterate on what users actually need." },
-    ],
-  },
-] as const;
 
 export default function Home() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -188,36 +134,118 @@ export default function Home() {
         </div>
         <TypingDemo />
       </section>
-      <FlowArt aria-label="How I build">
-        {storyCards.map((card) => (
-          <FlowSection key={card.icon} aria-label={card.title} style={{ backgroundColor: card.background, color: card.foreground }}>
-            <div className="flex items-start justify-between gap-4 border-b border-current/20 pb-4 sm:pb-6">
-              <p className="pt-2 text-xs font-bold uppercase tracking-[0.18em]">{card.chapter}</p>
-              <Image
-                src={`/story-icons/${card.icon}.png`}
-                width={128}
-                height={128}
-                alt=""
-                unoptimized
-                className="size-14 shrink-0 sm:size-20 lg:size-24"
-              />
+      {/* About Me Section (Story Scroll) */}
+      <FlowArt aria-label="About Me Section">
+        <FlowSection aria-label="About Me" style={{ backgroundColor: '#18181b', color: '#fff' }}>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">01 — About Me</p>
+          <hr className="my-[2vw] border-none border-t border-zinc-700" />
+          <div>
+            <h2 className="text-[clamp(3rem,8vw,8rem)] font-bold leading-[0.9] uppercase tracking-tight">
+              Beyond
+              <br />
+              The
+              <br />
+              Code
+            </h2>
+          </div>
+          <hr className="my-[2vw] border-none border-t border-zinc-700" />
+          <p className="mt-auto max-w-[50ch] text-[clamp(1rem,2vw,1.5rem)] font-light leading-relaxed text-zinc-300">
+            I don't just write scripts; I build robust digital ecosystems. From architecting high-performance Next.js frontends to training machine learning models, my focus is always on delivering seamless, impactful user experiences. Based in Saharanpur, building for the world.
+          </p>
+        </FlowSection>
+
+        <FlowSection aria-label="My Skills" style={{ backgroundColor: '#fd5200', color: '#fff' }}>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/70">02 — My Skills</p>
+          <hr className="my-[2vw] border-none border-t border-white/30" />
+          <div>
+            <h2 className="text-[clamp(3rem,8vw,8rem)] font-bold leading-[0.9] uppercase tracking-tight">
+              Full
+              <br />
+              Stack
+              <br />
+              Mastery
+            </h2>
+          </div>
+          <hr className="my-[2vw] border-none border-t border-white/30" />
+          <p className="max-w-[50ch] text-[clamp(1rem,2vw,1.5rem)] font-light leading-relaxed text-white/90">
+            Expertise across the stack, enabling robust solutions from the pixel to the database.
+          </p>
+          <hr className="my-[2vw] border-none border-t border-white/30" />
+          <div className="flex flex-wrap gap-[3vw]">
+            <div className="min-w-[180px] flex-1">
+              <p className="mb-2 text-sm font-bold uppercase tracking-wider text-white">Frontend Architecture</p>
+              <p className="text-[clamp(0.85rem,1vw,1.05rem)] leading-relaxed text-white/80">
+                React, Next.js, Tailwind CSS, and Framer Motion for immersive experiences.
+              </p>
             </div>
-            <div className="space-y-4 lg:space-y-6">
-              <h2 className="max-w-[12ch] text-pretty text-[clamp(2.25rem,7vw,7rem)] font-bold uppercase leading-[0.95] tracking-tight">
-                {card.title}
-              </h2>
-              <p className="max-w-[56ch] text-pretty text-base leading-relaxed opacity-90 sm:text-lg lg:text-2xl">{card.intro}</p>
+            <div className="min-w-[180px] flex-1">
+              <p className="mb-2 text-sm font-bold uppercase tracking-wider text-white">Backend & Systems</p>
+              <p className="text-[clamp(0.85rem,1vw,1.05rem)] leading-relaxed text-white/80">
+                Node.js, Python, scalable REST/GraphQL APIs, and SQL/NoSQL databases.
+              </p>
             </div>
-            <ul className={`grid gap-3 sm:grid-cols-2 sm:gap-4 ${card.notes.length === 3 ? "lg:grid-cols-3" : ""}`}>
-              {card.notes.map((note) => (
-                <li key={note.title} className="rounded-xl border border-current/25 p-3.5 sm:p-5">
-                  <h3 className="mb-1 text-xs font-bold uppercase tracking-wider sm:text-sm">{note.title}</h3>
-                  <p className="text-sm leading-relaxed opacity-90 sm:text-base">{note.copy}</p>
-                </li>
-              ))}
-            </ul>
-          </FlowSection>
-        ))}
+            <div className="min-w-[180px] flex-1">
+              <p className="mb-2 text-sm font-bold uppercase tracking-wider text-white">AI & Emerging Tech</p>
+              <p className="text-[clamp(0.85rem,1vw,1.05rem)] leading-relaxed text-white/80">
+                Machine Learning models, LLM Integrations, and intelligent data pipelines.
+              </p>
+            </div>
+          </div>
+        </FlowSection>
+
+        <FlowSection aria-label="Good Quotes" style={{ backgroundColor: '#fff', color: '#000' }}>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">03 — Good Quotes</p>
+          <hr className="my-[2vw] border-none border-t border-black/20" />
+          <div>
+            <h2 className="text-[clamp(3rem,8vw,8rem)] font-bold leading-[0.9] uppercase tracking-tight">
+              Words
+              <br />
+              To
+              <br />
+              Live By
+            </h2>
+          </div>
+          <hr className="my-[2vw] border-none border-t border-black/20" />
+          <p className="max-w-[50ch] text-[clamp(1rem,2vw,1.5rem)] font-medium leading-relaxed">
+            “Code is like humor. When you have to explain it, it’s bad.”
+          </p>
+          <hr className="my-[2vw] border-none border-t border-black/20" />
+          <div className="flex flex-wrap gap-[3vw]">
+            <div className="min-w-[180px] flex-1">
+              <p className="mb-2 text-sm font-bold uppercase tracking-wider">Simplicity</p>
+              <p className="text-[clamp(0.85rem,1vw,1.05rem)] leading-relaxed opacity-75">
+                “Simplicity is the soul of efficiency.” — Austin Freeman
+              </p>
+            </div>
+            <div className="min-w-[180px] flex-1">
+              <p className="mb-2 text-sm font-bold uppercase tracking-wider">Problem First</p>
+              <p className="text-[clamp(0.85rem,1vw,1.05rem)] leading-relaxed opacity-75">
+                “First, solve the problem. Then, write the code.” — John Johnson
+              </p>
+            </div>
+          </div>
+        </FlowSection>
+
+        <FlowSection aria-label="Working Tips" style={{ backgroundColor: '#2563eb', color: '#fff' }}>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-200">04 — Working Tips & Ideas</p>
+          <hr className="my-[2vw] border-none border-t border-white/30" />
+          <div>
+            <h2 className="text-[clamp(3rem,8vw,8rem)] font-bold leading-[0.9] uppercase tracking-tight">
+              Think.
+              <br />
+              Plan.
+              <br />
+              Execute.
+            </h2>
+          </div>
+          <hr className="my-[2vw] border-none border-t border-white/30" />
+          <p className="max-w-[50ch] text-[clamp(1rem,2vw,1.5rem)] font-light leading-relaxed text-blue-100">
+            1. Always plan your architecture before writing the first line of code. <br />
+            2. Consistency compounds. Write a little bit of code every day. <br />
+            3. Never stop learning. The tech landscape shifts fast, stay curious.
+          </p>
+        </FlowSection>
+
       </FlowArt>
 
       {/* Footer Section */}
